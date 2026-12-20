@@ -50,7 +50,7 @@ export default function ParentRegisterPage() {
   }
 
   return (
-    <main className="registration-surface min-h-screen px-4 py-12" dir="rtl">
+    <main className="registration-surface registration-form-page min-h-screen px-4 py-12" data-registration-role="parent" dir="rtl">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/register"
@@ -59,10 +59,10 @@ export default function ParentRegisterPage() {
           ← חזרה לבחירת סוג ההרשמה
         </Link>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="registration-form-grid grid items-start gap-7 lg:grid-cols-[0.9fr_1.1fr]">
         <RegistrationIntro role="parent" />
-        <div className="rounded-[2rem] bg-white p-6 shadow-xl ring-1 ring-cyan-100 sm:p-8">
-          <div className="mb-8 text-center">
+        <div className="registration-form-card rounded-[2rem] bg-white p-6 shadow-xl ring-1 ring-cyan-100 sm:p-8">
+          <div className="registration-form-heading mb-7">
 
             <h1 className="text-3xl font-bold text-slate-900">
               הרשמת הורה
@@ -172,7 +172,7 @@ export default function ParentRegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="registration-submit w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "מבצע הרשמה..." : "הצטרפו לקהילת MentorLink"}
             </button>

@@ -1,95 +1,31 @@
 import Link from "next/link";
+import Image from "next/image";
+import WorkspaceIcon from "../dashboard/_components/WorkspaceIcon";
 
 export default function RegisterPage() {
   return (
-    <main
-      dir="rtl"
-      className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-indigo-50 px-6 py-16"
-    >
-      <div className="mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center">
-        <div className="mb-12 max-w-3xl text-center">
-          <span className="mb-5 inline-flex rounded-full bg-blue-100 px-5 py-2 text-sm font-bold text-blue-700">
-            קהילה של למידה, צמיחה והצלחה
-          </span>
-
-          <h1 className="mb-5 text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl">
-            הצטרפו לקהילת
-            <span className="text-blue-600"> MentorLink</span>
-          </h1>
-
-          <p className="text-lg leading-8 text-slate-600 md:text-xl">
-            בחרו כיצד תרצו להצטרף לקהילה שלנו ולהתחיל ליצור חיבורים
-            שמובילים להצלחה.
-          </p>
-        </div>
-
-        <div className="grid w-full max-w-5xl gap-7 md:grid-cols-2">
-          <Link
-            href="/register/mentor"
-            className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10"
-          >
-            <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-blue-100 opacity-70 transition duration-300 group-hover:scale-125" />
-
-            <div className="relative">
-              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-blue-100 text-5xl">
-                🧑‍🏫
-              </div>
-
-              <h2 className="mb-4 text-3xl font-extrabold text-slate-900">
-                אני רוצה להיות חונך
-              </h2>
-
-              <p className="mb-8 text-lg leading-8 text-slate-600">
-                ללמד, להשפיע, לצבור ניסיון ולהרוויח מהידע ומהיכולות שלי.
-              </p>
-
-              <div className="flex items-center gap-2 font-bold text-blue-600">
-                מתחילים כחונכים
-                <span className="transition duration-300 group-hover:-translate-x-2">
-                  ←
-                </span>
-              </div>
-            </div>
+    <main dir="rtl" className="registration-choice min-h-screen px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-center">
+        <header className="registration-choice-heading mb-9 text-center">
+          <Image src="/mentorlink-logo.png" alt="MentorLink" width={130} height={90} priority className="mx-auto mb-4 h-20 w-auto object-contain"/>
+          <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">הצטרפו לקהילת <span className="registration-brand-text" dir="ltr">MentorLink</span></h1>
+          <p className="text-base leading-7 text-slate-600 md:text-lg">בחרו כיצד תרצו להצטרף לקהילה שלנו.</p>
+        </header>
+        <div className="grid w-full max-w-4xl gap-5 md:grid-cols-2">
+          <Link href="/register/mentor" className="registration-role-card" data-registration-role="mentor">
+            <span className="registration-role-icon"><WorkspaceIcon name="book" size={32}/></span>
+            <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">אני רוצה להיות חונך</h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">ללמד, להשפיע, לצבור ניסיון ולהרוויח מהידע ומהיכולות שלי.</p>
+            <span className="registration-role-action">מתחילים כחונכים <WorkspaceIcon name="arrow" size={19}/></span>
           </Link>
-
-          <Link
-            href="/register/parent"
-            className="group relative overflow-hidden rounded-3xl border border-violet-100 bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10"
-          >
-            <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-violet-100 opacity-70 transition duration-300 group-hover:scale-125" />
-
-            <div className="relative">
-              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-violet-100 text-5xl">
-                👨‍👩‍👧
-              </div>
-
-              <h2 className="mb-4 text-3xl font-extrabold text-slate-900">
-                אני רוצה לחפש חונך מתאים
-              </h2>
-
-              <p className="mb-8 text-lg leading-8 text-slate-600">
-                למצוא חונך איכותי ומתאים לילד שלי, בקלות, בביטחון ועם יחס אישי.
-              </p>
-
-              <div className="flex items-center gap-2 font-bold text-violet-600">
-                מחפשים חונך
-                <span className="transition duration-300 group-hover:-translate-x-2">
-                  ←
-                </span>
-              </div>
-            </div>
+          <Link href="/register/parent" className="registration-role-card" data-registration-role="parent">
+            <span className="registration-role-icon"><WorkspaceIcon name="family" size={32}/></span>
+            <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">אני רוצה לחפש חונך מתאים</h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">למצוא חונך איכותי ומתאים לילד שלי, בקלות, בביטחון ועם יחס אישי.</p>
+            <span className="registration-role-action">מחפשים חונך <WorkspaceIcon name="arrow" size={19}/></span>
           </Link>
         </div>
-
-        <p className="mt-10 text-slate-600">
-          כבר יש לכם חשבון?{" "}
-          <Link
-            href="/login"
-            className="font-bold text-blue-600 hover:underline"
-          >
-            התחברו כאן
-          </Link>
-        </p>
+        <p className="mt-8 text-slate-600">כבר יש לכם חשבון? <Link href="/login" className="font-bold text-blue-700 hover:underline">התחברו כאן</Link></p>
       </div>
     </main>
   );

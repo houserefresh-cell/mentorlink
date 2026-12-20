@@ -23,7 +23,7 @@ export function MentorPageShell({
 }) {
   return (
       <section dir="rtl" className="mx-auto w-full max-w-5xl">
-        <div className="mb-8">
+        <div className="role-form-heading mb-8">
           <p className="mb-2 font-bold text-blue-600">{eyebrow}</p>
           <h1 className="text-4xl font-extrabold text-slate-900 md:text-5xl">
             {title}

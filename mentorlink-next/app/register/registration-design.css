@@ -1,0 +1,58 @@
+[data-ml-registration] {
+  --registration-color:#315fc7; --registration-wash:#eaf1ff; --registration-border:#d9e4f4;
+  font-family:Arial,"Segoe UI",sans-serif; color:#172a46;
+}
+[data-ml-registration] [data-registration-role="mentor"] { --registration-color:#5e43b6; --registration-wash:#f1ecff; --registration-border:#e1d9f7; }
+[data-ml-registration] [data-registration-role="parent"] { --registration-color:#087b77; --registration-wash:#e4f6f2; --registration-border:#cfe9e2; }
+[data-ml-registration] .registration-choice,
+[data-ml-registration] .registration-surface { background:radial-gradient(ellipse at 8% 0%,#dcecffbb,transparent 44%),radial-gradient(ellipse at 98% 60%,#e3f6f0a8,transparent 43%),#f6f8fc; }
+[data-ml-registration] .registration-choice-heading { max-width:620px; }
+[data-ml-registration] .registration-brand-text { color:#245dcc; }
+[data-ml-registration] .registration-role-card {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; min-width:0;
+  background:linear-gradient(142deg,var(--registration-wash),white 65%);
+  border:1px solid var(--registration-border); border-radius:21px; padding:26px;
+  box-shadow:0 5px 20px #25467512; transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+[data-ml-registration] .registration-role-card::before { content:""; position:absolute; z-index:-1; inset-inline-start:0; top:24px; bottom:24px; width:4px; background:var(--registration-color); border-radius:5px; opacity:.65; }
+[data-ml-registration] .registration-role-card:hover { transform:translateY(-3px); border-color:var(--registration-color); box-shadow:0 12px 30px #28467320; }
+[data-ml-registration] .registration-role-icon { display:grid; place-items:center; width:65px; height:65px; margin-bottom:19px; background:var(--registration-wash); color:var(--registration-color); border:1px solid var(--registration-border); border-radius:18px; }
+[data-ml-registration] .registration-role-action { display:flex; align-items:center; justify-content:space-between; margin-top:24px; padding:13px 16px; border-radius:12px; background:var(--registration-color); color:white; font-weight:750; }
+[data-ml-registration] .registration-form-page { min-height:calc(100dvh - 76px); padding-top:30px; }
+[data-ml-registration] .registration-form-grid { gap:24px; }
+[data-ml-registration] .registration-intro { position:relative; isolation:isolate; overflow:hidden; border:0; border-radius:20px; color:#fff; padding:26px; background:radial-gradient(ellipse at 4% 0%,#3dd7cf45,transparent 52%),linear-gradient(145deg,#7248bf,#335dc7 56%,#24396f); box-shadow:0 8px 25px #243a7a20; }
+[data-ml-registration] .registration-intro[data-registration-role="parent"] { background:radial-gradient(ellipse at 2% 2%,#3ddbc04d,transparent 52%),linear-gradient(145deg,#087d80,#196d99 62%,#25467a); }
+[data-ml-registration] .registration-intro::before { content:""; position:absolute; z-index:-1; top:-135px; inset-inline-end:-130px; width:350px; height:350px; border:1px solid #ffffff28; border-radius:50%; box-shadow:0 0 0 28px #ffffff0b,0 0 0 60px #ffffff09,0 0 0 92px #ffffff06; pointer-events:none; }
+[data-ml-registration] .registration-intro h2 { color:white; }
+[data-ml-registration] .registration-intro p { color:#edf6ff; }
+[data-ml-registration] .registration-intro-logo { width:96px; height:68px; padding:6px; background:white; border-radius:13px; object-fit:contain; }
+[data-ml-registration] .registration-steps { display:grid; gap:10px; margin:24px 0 21px; }
+[data-ml-registration] .registration-steps li { display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid #ffffff35; color:#e1eafa; background:#ffffff0d; border-radius:11px; }
+[data-ml-registration] .registration-steps li > span { width:29px;height:29px;display:grid;place-items:center;border-radius:9px;color:inherit;background:#ffffff25;font-weight:800; }
+[data-ml-registration] .registration-steps li[aria-current="step"] { color:#28487d; background:#fff; box-shadow:0 3px 10px #14275520; }
+[data-ml-registration] .registration-steps li[aria-current="step"] > span { color:#245dcc;background:#e7f0ff; }
+[data-ml-registration] .registration-intro-help { display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:14px; color:white; text-decoration:underline; text-underline-offset:4px; }
+[data-ml-registration] .registration-form-card { background:#fff; border:1px solid var(--registration-border); border-radius:20px; padding:clamp(18px,3vw,30px); box-shadow:0 6px 24px #28467313; }
+[data-ml-registration] .registration-form-heading { text-align:right; }
+[data-ml-registration] .registration-form-heading h1 { font-size:clamp(25px,3vw,33px); line-height:1.2; letter-spacing:-.5px; font-weight:800; }
+[data-ml-registration] .registration-form-heading p { font-size:14px; }
+[data-ml-registration] .registration-form-card label { font-size:14px; font-weight:700; color:#243650; }
+[data-ml-registration] .registration-form-card :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea) { border:1.5px solid #71859f; min-height:47px; border-radius:11px; }
+[data-ml-registration] .registration-form-card :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea):focus { border-color:var(--registration-color); box-shadow:0 0 0 3px var(--registration-wash); }
+[data-ml-registration] .registration-submit { min-height:49px; background:var(--registration-color); box-shadow:0 5px 14px #244a8220; font-weight:750; }
+[data-ml-registration] .registration-submit:not(:disabled):hover { filter:brightness(.94); }
+[data-ml-registration] .registration-submit:disabled { opacity:.6; cursor:not-allowed; }
+[data-ml-registration] :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid #5599ec; outline-offset:3px; }
+[data-ml-registration] .registration-form-page > #registration-help { max-width:72rem; margin-inline:auto; }
+@media(max-width:640px) {
+  [data-ml-registration] .registration-choice { padding-top:25px; padding-bottom:60px; }
+  [data-ml-registration] .registration-role-card { padding:20px; }
+  [data-ml-registration] .registration-form-page { padding-top:20px; padding-bottom:60px; }
+  [data-ml-registration] .registration-intro { padding:19px; }
+  [data-ml-registration] .registration-intro-logo { width:78px;height:55px; }
+  [data-ml-registration] .registration-steps { gap:7px; margin:17px 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-ml-registration] .registration-role-card { transition:none; }
+  [data-ml-registration] .registration-role-card:hover { transform:none; }
+}
