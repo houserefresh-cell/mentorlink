@@ -29,3 +29,16 @@ test("internal notes stay out of the user payload and ownership enforced",()=>{
  assert.equal((admin.match(/await authorizeAdministrator\(/g)||[]).length,3);
  assert.match(user,/supportRate\(/);
 });
+
+test("contact opens as an in-place modal and keeps standalone email links working", () => {
+ const launcher=read("../app/_components/SupportLink.tsx");
+ const standalone=read("../app/contact/page.tsx");
+ assert.match(launcher,/dialog\.showModal\(\)/);
+ assert.match(launcher,/onClose=\{onClosed\}/);
+ assert.match(launcher,/dialogRef\.current\?\.close\(\)/);
+ assert.match(launcher,/triggerRef\.current\?\.focus\(\)/);
+ assert.doesNotMatch(launcher,/href=["']\/contact|router\.(push|replace)\(/);
+ assert.match(launcher,/<SupportContactPanel\s*\/>/);
+ assert.match(standalone,/<SupportContactPanel\s*\/>/);
+ assert.match(standalone,/getDashboardPath\(data.session.user.id\)/);
+});
