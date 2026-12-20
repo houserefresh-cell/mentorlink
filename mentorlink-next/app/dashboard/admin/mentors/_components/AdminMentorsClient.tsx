@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminIcon } from "../../_components/AdminShell";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -58,30 +59,30 @@ const LABELS: Record<string, string> = {
   first_name: "שם פרטי", last_name: "שם משפחה", birth_date: "תאריך לידה",
   grade: "כיתה", school: "בית ספר", city: "עיר מגורים", phone: "מספר טלפון",
   languages: "שפות", bio: "אודות החונך", weekly_schedule: "זמינות שבועית",
-  flexible_availability: "Flexible availability", available_on_holidays: "Available on holidays",
-  recurring_meetings: "Recurring meetings", one_time_meetings: "One-time meetings",
-  time_preferences: "Preferred times", activity_areas: "Activity areas",
-  preferred_schools: "Preferred schools", custom_school: "Other school",
-  meeting_places: "Meeting places", has_previous_mentoring: "Previous mentoring experience",
-  previous_mentoring_details: "Previous mentoring details", experience_types: "Experience types",
-  courses_and_certificates: "Courses and certificates", strengths: "Strengths",
-  relationship_values: "Relationship values", motivation: "Motivation",
-  mentoring_types: "Mentoring types", preferred_age_groups: "Preferred age groups",
-  preferred_gender: "Preferred gender", max_travel_distance_km: "Maximum travel distance (km)",
-  meeting_modes: "Meeting modes", session_formats: "Session formats",
-  preferred_meetings_per_week: "Preferred meetings per week",
-  preferred_session_duration_minutes: "Session duration (minutes)",
-  willing_special_needs: "Willing to mentor special needs",
-  additional_matching_info: "Additional matching information", status: "Status",
+  flexible_availability: "זמינות גמישה", available_on_holidays: "זמינות בחגים",
+  recurring_meetings: "מפגשים קבועים", one_time_meetings: "מפגשים חד-פעמיים",
+  time_preferences: "שעות מועדפות", activity_areas: "אזורי פעילות",
+  preferred_schools: "בתי ספר מועדפים", custom_school: "בית ספר אחר",
+  meeting_places: "מקומות מפגש", has_previous_mentoring: "ניסיון קודם בחונכות",
+  previous_mentoring_details: "פירוט ניסיון קודם", experience_types: "סוגי ניסיון",
+  courses_and_certificates: "קורסים ותעודות", strengths: "חוזקות",
+  relationship_values: "ערכים בקשר", motivation: "מוטיבציה",
+  mentoring_types: "סוגי חונכות", preferred_age_groups: "קבוצות גיל מועדפות",
+  preferred_gender: "מגדר מועדף", max_travel_distance_km: "מרחק נסיעה מרבי (ק״מ)",
+  meeting_modes: "אופני מפגש", session_formats: "מתכונת מפגש",
+  preferred_meetings_per_week: "מספר מפגשים בשבוע",
+  preferred_session_duration_minutes: "משך מפגש (דקות)",
+  willing_special_needs: "נכונות לחונכות צרכים מיוחדים",
+  additional_matching_info: "מידע נוסף להתאמה", status: "מצב",
   parent_name: "שם הורה או אפוטרופוס", parent_relationship: "קרבה לחונך",
   parent_phone: "טלפון ההורה", parent_email: "אימייל ההורה",
-  details_confirmed: "Details confirmed", participation_confirmed: "Participation confirmed",
-  contact_confirmed: "Contact confirmed", consent_requested_at: "Consent requested",
+  details_confirmed: "אישור פרטים", participation_confirmed: "אישור השתתפות",
+  contact_confirmed: "אישור יצירת קשר", consent_requested_at: "בקשת הסכמה",
   platform_role_confirmed: "הבנת תפקיד הפלטפורמה",
   profile_photo_visibility: "הרשאת תמונת פרופיל",
   profile_photo_consented_at: "מועד אישור התמונה",
-  consented_at: "Consent granted", declined_at: "Consent declined",
-  consent_version: "Consent version",
+  consented_at: "מועד קבלת הסכמה", declined_at: "מועד דחיית הסכמה",
+  consent_version: "גרסת הסכמה",
 };
 const HIDDEN_FIELDS = new Set(["user_id", "created_at", "updated_at", "profile_photo_path"]);
 
@@ -129,12 +130,12 @@ export default function AdminMentorsClient({ userId }: { userId?: string }) {
     return () => { active = false; };
   }, [userId]);
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-10 text-slate-900">
+    <main dir="rtl" className="min-h-screen bg-slate-50 px-5 py-10 text-slate-900">
       <div className="mx-auto max-w-6xl">
         <header className="mb-8">
-          <p className="text-sm font-bold uppercase tracking-widest text-blue-700">Secure administrator area</p>
-          <h1 className="mt-2 text-3xl font-extrabold">{userId ? "Mentor profile administration" : "Mentor administration"}</h1>
-          <p className="mt-2 text-slate-600">Review applications and separately control public publication.</p>
+
+          <h1 className="mt-2 text-3xl font-extrabold">{userId ? "פרטי חונך" : "ניהול חונכים"}</h1>
+          <p className="mt-2 text-slate-600">מעקב אחר הרשמות, אישורים, פרופילים ופרסום חונכים.</p>
         </header>
         {error ? <ErrorPanel message={error} /> : null}
         {!error && userId && !mentor ? <Loading /> : null}
@@ -164,12 +165,12 @@ function QueueView({ registrations }: { registrations: Registration[] }) {
   const visible = groups[tab].filter((mentor) => !normalized || [mentor.firstName, mentor.lastName, mentor.email, mentor.phone, mentor.school, mentor.city, mentor.stageLabel].some((value) => value?.toLocaleLowerCase("he").includes(normalized)));
   return (
     <div dir="rtl" className="space-y-6">
-      <section className="rounded-3xl border border-violet-200 bg-gradient-to-l from-violet-50 via-white to-cyan-50 p-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm font-black text-violet-700">צירוף מהיר</p><h2 className="mt-1 text-xl font-black">פתיחת חשבון לחונך מוכר</h2><p className="mt-1 text-sm text-slate-600">החשבון יהיה מאומת ופעיל להתחלת מילוי הפרופיל. בכניסה הראשונה החונך יידרש לבחור סיסמה אישית.</p></div><button type="button" onClick={()=>setShowCreate(value=>!value)} className="rounded-xl bg-violet-700 px-5 py-3 font-black text-white">{showCreate?"סגירה":"פתיחת חשבון חדש"}</button></div>
+      <section className="admin-card">
+        <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="mt-1 text-xl font-black">פתיחת חשבון לחונך מוכר</h2><p className="mt-1 text-sm text-slate-600">החשבון יהיה מאומת ופעיל להתחלת מילוי הפרופיל. בכניסה הראשונה החונך יידרש לבחור סיסמה אישית.</p></div><button type="button" onClick={()=>setShowCreate(value=>!value)} className="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">{showCreate?"סגירה":"פתיחת חשבון חדש"}</button></div>
         {showCreate&&<QuickMentorAccount onCreated={()=>window.location.reload()}/>}
       </section>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{tabs.map(([key, label]) => <button key={key} onClick={() => setTab(key)} className={`rounded-2xl border p-4 text-right font-extrabold ${tab === key ? "border-blue-700 bg-blue-700 text-white" : "bg-white text-slate-800"}`}><span className="block text-2xl">{groups[key].length}</span>{label}</button>)}</div>
-      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="חיפוש לפי שם, טלפון, דוא״ל, בית ספר או סטטוס" className="w-full rounded-2xl border bg-white px-5 py-4" />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{tabs.map(([key, label]) => <button key={key} onClick={() => setTab(key)} aria-pressed={tab === key} className="admin-queue-tab"><span className="block text-2xl">{groups[key].length}</span>{label}</button>)}</div>
+      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4"><AdminIcon name="search"/><input aria-label="חיפוש חונכים" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="חיפוש לפי שם, טלפון, דוא״ל, בית ספר או סטטוס" className="min-w-0 flex-1 bg-white py-3 outline-none" /><span className="shrink-0 text-sm text-slate-500">{visible.length} תוצאות</span></div>
       {!visible.length ? <div className="rounded-2xl border bg-white p-6 text-slate-600">אין חשבונות בקטגוריה זו.</div> : <div className="grid gap-4">{visible.map((mentor) => <RegistrationCard key={mentor.userId} mentor={mentor} />)}</div>}
     </div>
   );
@@ -184,10 +185,10 @@ function temporaryPassword(){const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijk
 function RegistrationCard({ mentor }: { mentor: Registration }) {
   const canOpen = true;
   const content = <>
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-xl font-black">{[mentor.firstName, mentor.lastName].filter(Boolean).join(" ") || "שם טרם הוזן"}</h3><p className="mt-1 text-slate-600">{mentor.email ?? "אין דוא״ל"} · {mentor.phone ?? "אין טלפון"}</p></div><div className="flex flex-wrap gap-2"><span className={`rounded-full px-3 py-1 text-sm font-bold ${mentor.stage === "active" ? "bg-emerald-100 text-emerald-800" : mentor.stage === "blocked_age" || mentor.stage === "inactive" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>{mentor.stageLabel}</span>{mentor.accountControlStatus !== "active" ? <span className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">{mentor.accountControlStatus === "blocked" ? "חסום" : "מושבת זמנית"}</span> : null}</div></div>
-    <div className="mt-4 grid gap-2 text-sm sm:grid-cols-3"><p><b>נוצר:</b> {formatDate(mentor.createdAt)}</p><p><b>מייל:</b> {mentor.emailConfirmed ? "אומת" : "טרם אומת"}</p><p><b>אישור הורה:</b> {mentor.parentConsentStatus ?? "טרם נפתח"}</p><p><b>שלב אחרון:</b> {mentor.lastCompletedStep}</p><p><b>תאריך לידה:</b> {mentor.birthDate ? formatBirthDate(mentor.birthDate) : "טרם הוזן"}</p><p><b>גיל מחושב:</b> {mentor.birthDate ? getAgeFromBirthDate(mentor.birthDate) ?? "לא ידוע" : "לא ידוע"}</p><p><b>בית ספר:</b> {mentor.school ?? "טרם הוזן"}</p><p><b>עיר:</b> {mentor.city ?? "טרם הוזנה"}</p></div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div className="flex min-w-0 items-center gap-3"><span className="admin-person-avatar" aria-hidden="true">{[mentor.firstName,mentor.lastName].filter(Boolean).map(n=>n![0]).join("") || "?"}</span><div className="min-w-0"><h3 className="text-lg font-bold">{[mentor.firstName, mentor.lastName].filter(Boolean).join(" ") || "שם טרם הוזן"}</h3><p className="mt-1 text-slate-600">{mentor.email ?? "אין דוא״ל"} · {mentor.phone ?? "אין טלפון"}</p></div></div><div className="flex flex-wrap gap-2"><span className={`rounded-full px-3 py-1 text-sm font-bold ${mentor.stage === "active" ? "bg-emerald-100 text-emerald-800" : mentor.stage === "blocked_age" || mentor.stage === "inactive" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>{mentor.stageLabel}</span>{mentor.accountControlStatus !== "active" ? <span className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">{mentor.accountControlStatus === "blocked" ? "חסום" : "מושבת זמנית"}</span> : null}</div></div>
+    <div className="admin-person-fields mt-4 grid gap-2 text-sm sm:grid-cols-2 xl:grid-cols-4"><p><b>נוצר:</b> {formatDate(mentor.createdAt)}</p><p><b>מייל:</b> {mentor.emailConfirmed ? "אומת" : "טרם אומת"}</p><p><b>אישור הורה:</b> {mentor.parentConsentStatus ?? "טרם נפתח"}</p><p><b>שלב אחרון:</b> {mentor.lastCompletedStep}</p><p><b>תאריך לידה:</b> {mentor.birthDate ? formatBirthDate(mentor.birthDate) : "טרם הוזן"}</p><p><b>גיל מחושב:</b> {mentor.birthDate ? getAgeFromBirthDate(mentor.birthDate) ?? "לא ידוע" : "לא ידוע"}</p><p><b>בית ספר:</b> {mentor.school ?? "טרם הוזן"}</p><p><b>עיר:</b> {mentor.city ?? "טרם הוזנה"}</p></div>
   </>;
-  return canOpen ? <Link href={`/dashboard/admin/mentors/${mentor.userId}`} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-400">{content}</Link> : <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">{content}<p className="mt-4 text-xs text-slate-500">החשבון גלוי למנהל כבר עכשיו; בדיקת החונך תיפתח לאחר השלמת ההרשמה ושליחה לבדיקה.</p></article>;
+  return canOpen ? <Link href={`/dashboard/admin/mentors/${mentor.userId}`} className="admin-person-card">{content}<span className="mt-3 flex items-center gap-2 text-sm font-bold text-blue-700">פתיחת פרטי החונך <AdminIcon name="arrow" size={15}/></span></Link> : <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">{content}<p className="mt-4 text-xs text-slate-500">החשבון גלוי למנהל כבר עכשיו; בדיקת החונך תיפתח לאחר השלמת ההרשמה ושליחה לבדיקה.</p></article>;
 }
 function QueueSection({ title, empty, mentors }: { title: string; empty: string; mentors: Summary[] }) {
   return (
@@ -201,7 +202,7 @@ function QueueSection({ title, empty, mentors }: { title: string; empty: string;
                 <div><h3 className="text-xl font-bold">{[mentor.firstName, mentor.lastName].filter(Boolean).join(" ") || "Unnamed mentor"}</h3><p className="mt-1 text-slate-600">{mentor.city || "City not saved"} · {mentor.isMinor === true ? "Minor" : mentor.isMinor === false ? "Adult" : "Age unavailable"}</p></div>
                 <StatusBadge status={mentor.status} />
               </div>
-              <p className="mt-4 text-sm text-slate-500">Submitted {formatDate(mentor.submittedAt)}</p>
+              <p className="mt-4 text-sm text-slate-500">מועד הגשה: {formatDate(mentor.submittedAt)}</p>
             </Link>
           ))}
         </div>
@@ -255,7 +256,7 @@ function DetailView({ mentor }: { mentor: Detail }) {
   }
 
 async function reviewField(changeId: string, action: "approve" | "reject") {
-    const reason = action === "reject" ? window.prompt("Rejection reason")?.trim() ?? "" : "";
+    const reason = action === "reject" ? window.prompt("סיבת דחייה")?.trim() ?? "" : "";
     if (action === "reject" && reason.length < 3) return;
     setBusy(true); setMessage(null);
     try {
@@ -308,11 +309,11 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
 
   return (
     <div className="space-y-6">
-      <Link href="/dashboard/admin/mentors" className="font-bold text-blue-700">← Back to mentor administration</Link>
+      <Link href="/dashboard/admin/mentors" className="font-bold text-blue-700">חזרה לניהול חונכים ←</Link>
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <StatusBadge status={status} />
         <p className="mt-3 text-sm text-slate-600">{statusDescription(status)}</p>
-        <p className="mt-2 text-sm">Submitted {formatDate(mentor.submittedAt)}</p>
+        <p className="mt-2 text-sm">מועד הגשה: {formatDate(mentor.submittedAt)}</p>
       </section>
       {message ? <div role="status" className={`rounded-xl p-4 ${message.type === "success" ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800"}`}>{message.text}</div> : null}
       <ReviewSection title="ניהול החשבון">
@@ -336,24 +337,24 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
         </div>
       </ReviewSection>
       {status === "pending_review" ? (
-        <ReviewSection title="Review decision">
-          {confirmation === "approve" ? <Confirm title="Approve this application?" text="Approval does not make the mentor public." busy={busy} confirmLabel="Confirm approval" onConfirm={() => void review("approve")} onCancel={() => setConfirmation(null)} /> :
+        <ReviewSection title="החלטת אישור">
+          {confirmation === "approve" ? <Confirm title="לאשר את הבקשה?" text="האישור אינו מפרסם את החונך לציבור." busy={busy} confirmLabel="אישור הבקשה" onConfirm={() => void review("approve")} onCancel={() => setConfirmation(null)} /> :
           confirmation === "reject" ? (
             <form onSubmit={(event) => { event.preventDefault(); void review("reject"); }} className="rounded-xl border border-red-200 bg-red-50 p-4">
-              <label className="font-bold" htmlFor="rejection-reason">Rejection reason</label>
+              <label className="font-bold" htmlFor="rejection-reason">סיבת דחייה</label>
               <textarea id="rejection-reason" required minLength={3} maxLength={1000} disabled={busy} value={reason} onChange={(event) => setReason(event.target.value)} className="mt-2 min-h-32 w-full rounded-xl border bg-white p-3" />
-              <div className="mt-4 flex gap-3"><button disabled={busy || reason.trim().length < 3} className="rounded-xl bg-red-600 px-5 py-3 font-bold text-white disabled:opacity-50">Confirm rejection</button><button type="button" disabled={busy} onClick={() => setConfirmation(null)} className="rounded-xl border bg-white px-5 py-3 font-bold">Cancel</button></div>
+              <div className="mt-4 flex gap-3"><button disabled={busy || reason.trim().length < 3} className="rounded-xl bg-red-600 px-5 py-3 font-bold text-white disabled:opacity-50">אישור דחייה</button><button type="button" disabled={busy} onClick={() => setConfirmation(null)} className="rounded-xl border bg-white px-5 py-3 font-bold">ביטול</button></div>
             </form>
-          ) : <div className="flex gap-3"><button onClick={() => setConfirmation("approve")} className="rounded-xl bg-emerald-600 px-5 py-3 font-bold text-white">Approve</button><button onClick={() => setConfirmation("reject")} className="rounded-xl bg-red-600 px-5 py-3 font-bold text-white">Reject</button></div>}
+          ) : <div className="flex gap-3"><button onClick={() => setConfirmation("approve")} className="rounded-xl bg-emerald-600 px-5 py-3 font-bold text-white">אישור</button><button onClick={() => setConfirmation("reject")} className="rounded-xl bg-red-600 px-5 py-3 font-bold text-white">דחייה</button></div>}
         </ReviewSection>
       ) : null}
       {status === "approved" || status === "published" || status === "paused" ? (
-        <ReviewSection title="Public publication">
+        <ReviewSection title="פרסום לציבור">
           {confirmation && ["publish", "pause", "republish"].includes(confirmation) ? (
-            <Confirm title={confirmation === "pause" ? "Pause this public profile?" : "Make this mentor visible on the homepage?"} text={confirmation === "pause" ? "The mentor will disappear from public results." : "Only the safe public card fields will be visible."} busy={busy} confirmLabel={confirmation === "pause" ? "Confirm pause" : "Confirm publication"} onConfirm={() => void publication(confirmation as "publish" | "pause" | "republish")} onCancel={() => setConfirmation(null)} />
+            <Confirm title={confirmation === "pause" ? "להשהות את פרסום הפרופיל?" : "לפרסם את החונך באתר?"} text={confirmation === "pause" ? "החונך יוסתר מהתוצאות הציבוריות." : "רק המידע המיועד לכרטיס הציבורי יוצג."} busy={busy} confirmLabel={confirmation === "pause" ? "אישור השהיה" : "אישור פרסום"} onConfirm={() => void publication(confirmation as "publish" | "pause" | "republish")} onCancel={() => setConfirmation(null)} />
           ) : (
             <button disabled={busy} onClick={() => setConfirmation(status === "approved" ? "publish" : status === "published" ? "pause" : "republish")} className="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white disabled:opacity-50">
-              {status === "approved" ? "Publish mentor" : status === "published" ? "Pause publication" : "Republish mentor"}
+              {status === "approved" ? "פרסום החונך" : status === "published" ? "השהיית פרסום" : "פרסום מחדש"}
             </button>
           )}
         </ReviewSection>
@@ -386,12 +387,12 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
         <RecordFields value={mentor.registration} />
         <div className="mt-4"><RecordFields value={mentor.profile} /></div>
       </ReviewSection>
-      <ReviewSection title="מקצועות ותחומי חונכות">{mentor.subjects.length ? <div className="grid gap-3">{mentor.subjects.map((subject) => <div key={subject.subjectId} className="rounded-xl bg-slate-50 p-4"><p className="font-bold">{subject.customSubject || subject.subjectName || "Unnamed subject"}</p><p className="mt-1 text-sm text-slate-600">Age groups: {subject.ageGroups.join(", ") || "Not saved"}</p></div>)}</div> : <EmptyValue />}</ReviewSection>
+      <ReviewSection title="מקצועות ותחומי חונכות">{mentor.subjects.length ? <div className="grid gap-3">{mentor.subjects.map((subject) => <div key={subject.subjectId} className="rounded-xl bg-slate-50 p-4"><p className="font-bold">{subject.customSubject || subject.subjectName || "מקצוע ללא שם"}</p><p className="mt-1 text-sm text-slate-600">קבוצות גיל: {subject.ageGroups.join(", ") || "לא נשמר"}</p></div>)}</div> : <EmptyValue />}</ReviewSection>
       <ReviewSection title="העדפות זמינות"><RecordFields value={mentor.availability} /></ReviewSection>
       <ReviewSection title="אזורי פעילות ובתי ספר"><RecordFields value={mentor.locations} /></ReviewSection>
       <ReviewSection title="ניסיון וגישה לחונכות"><RecordFields value={mentor.experience} /></ReviewSection>
       <ReviewSection title="העדפות התאמה"><RecordFields value={mentor.preferences} /></ReviewSection>
-      <ReviewSection title="תמונת פרופיל">{mentor.photoUrl ? <Image src={mentor.photoUrl} alt="Saved mentor profile" width={192} height={192} unoptimized className="h-48 w-48 rounded-2xl object-cover" /> : <EmptyValue />}</ReviewSection>
+      <ReviewSection title="תמונת פרופיל">{mentor.photoUrl ? <Image src={mentor.photoUrl} alt="תמונת החונך שנשמרה" width={192} height={192} unoptimized className="h-48 w-48 rounded-2xl object-cover" /> : <EmptyValue />}</ReviewSection>
       <ReviewSection title="זמינויות, פגישות ופעילויות">
         {mentor.operations ? <div dir="rtl" className="space-y-3">
           {([["זמינויות (עד 100)", mentor.operations.windows], ["פגישות אחרונות (עד 50)", mentor.operations.meetings], ["פעילויות אחרונות (עד 50)", mentor.operations.activities]] as const).map(([title, rows]) => <details key={title} className="rounded-xl border p-3"><summary className="cursor-pointer font-bold">{title} · {rows.length}</summary><div className="mt-3 space-y-3">{rows.length ? rows.map((row, index) => <div key={index} className="rounded-xl border p-2"><RecordFields value={row} /></div>) : <EmptyValue />}</div></details>)}
@@ -420,23 +421,23 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
 }
 
 function Confirm({ title, text, busy, confirmLabel, onConfirm, onCancel }: { title: string; text: string; busy: boolean; confirmLabel: string; onConfirm: () => void; onCancel: () => void }) {
-  return <div className="rounded-xl border border-blue-200 bg-blue-50 p-4"><p className="font-bold">{title}</p><p className="mt-1 text-sm text-slate-700">{text}</p><div className="mt-4 flex gap-3"><button disabled={busy} onClick={onConfirm} className="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white disabled:opacity-50">{busy ? "Saving…" : confirmLabel}</button><button disabled={busy} onClick={onCancel} className="rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold">Cancel</button></div></div>;
+  return <div className="rounded-xl border border-blue-200 bg-blue-50 p-4"><p className="font-bold">{title}</p><p className="mt-1 text-sm text-slate-700">{text}</p><div className="mt-4 flex gap-3"><button disabled={busy} onClick={onConfirm} className="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white disabled:opacity-50">{busy ? "שומר…" : confirmLabel}</button><button disabled={busy} onClick={onCancel} className="rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold">ביטול</button></div></div>;
 }
 function StatusBadge({ status }: { status: Status }) {
   const style = status === "published" ? "bg-emerald-100 text-emerald-800" : status === "paused" ? "bg-slate-200 text-slate-800" : status === "approved" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
-  return <span className={`inline-flex rounded-full px-3 py-1 text-sm font-bold ${style}`}>{status.replace("_", " ")}</span>;
+  return <span className={`inline-flex rounded-full px-3 py-1 text-sm font-bold ${style}`}>{({draft:"טיוטה",pending_review:"ממתין לאישור",approved:"אושר",published:"פורסם",paused:"מושהה",rejected:"נדחה"} as const)[status]}</span>;
 }
 function statusDescription(status: Status) {
-  if (status === "approved") return "Approved but hidden from the public homepage.";
-  if (status === "published") return "Visible in public mentor results.";
-  if (status === "paused") return "Temporarily hidden from public results.";
-  return "Awaiting administrator approval or rejection.";
+  if (status === "approved") return "אושר, אך עדיין לא פורסם באתר הציבורי.";
+  if (status === "published") return "מופיע בתוצאות החיפוש הציבוריות.";
+  if (status === "paused") return "מוסתר זמנית מתוצאות החיפוש הציבוריות.";
+  return "ממתין להחלטת מנהל.";
 }
 function statusMessage(status: Status) {
-  if (status === "approved") return "The application was approved. It is still hidden publicly.";
-  if (status === "published") return "The mentor is now visible on the homepage.";
-  if (status === "paused") return "The mentor is now hidden from the homepage.";
-  return "The mentor status was updated.";
+  if (status === "approved") return "הבקשה אושרה. החונך עדיין לא פורסם.";
+  if (status === "published") return "החונך מוצג כעת באתר.";
+  if (status === "paused") return "החונך מוסתר כעת מהאתר.";
+  return "מצב החונך עודכן.";
 }
 function accountActionLabel(action: string) {
   if (action === "blocked") return "החשבון נחסם";
@@ -465,10 +466,10 @@ function formatBirthDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split("-").reverse().join("/") : value;
 }
 function formatDate(value: string | null) {
-  if (!value) return "date unavailable";
+  if (!value) return "מועד לא זמין";
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" });
 }
-function Loading() { return <p className="rounded-2xl bg-white p-8 text-slate-600">Loading…</p>; }
+function Loading() { return <p className="rounded-2xl bg-white p-8 text-slate-600">טוען…</p>; }
 function EmptyValue() { return <p className="text-slate-500">לא נשמר מידע.</p>; }
 function ErrorPanel({ message }: { message: string }) { return <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-800"><p className="font-bold">לא ניתן לטעון את רשימת החונכים</p><p className="mt-1">{message}</p><button type="button" onClick={() => window.location.reload()} className="mt-4 rounded-xl border border-red-300 bg-white px-4 py-2 font-bold">ניסיון נוסף</button></div>; }
