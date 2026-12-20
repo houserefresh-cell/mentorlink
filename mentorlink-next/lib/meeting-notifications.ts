@@ -42,9 +42,10 @@ export async function sendMeetingEmail(input: {
       },
       body: JSON.stringify({
         from,
+      reply_to: "mentorlink.project@gmail.com",
         to: [input.to],
         subject: input.subject,
-        html: `<div dir="rtl"><h1>${escapeHtml(input.heading)}</h1><p>${escapeHtml(input.body)}</p><p><a href="${siteUrl}${input.href}">פתיחת MentorLink</a></p></div>`,
+        html: `<div dir="rtl"><img src="https://www.mentorlink.co.il/mentorlink-logo.png" alt="MentorLink" width="140" style="display:block;max-width:140px;height:auto;margin:0 auto 24px" /><h1>${escapeHtml(input.heading)}</h1><p>${escapeHtml(input.body)}</p><p><a href="${siteUrl}${input.href}">פתיחת MentorLink</a></p></div>`,
       }),
     });
     if (!response.ok) console.error("Meeting email delivery failed");

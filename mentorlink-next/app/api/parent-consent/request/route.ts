@@ -125,11 +125,12 @@ async function sendConsentEmail(
     },
     body: JSON.stringify({
       from,
+      reply_to: "mentorlink.project@gmail.com",
       to: [consentRequest.parent_email],
       subject: `בקשת אישור הורה עבור ${consentRequest.mentor_name || "חונך/ת"}`,
       html: `
         <div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.7;color:#0f172a">
-          <h1>אישור הורה ב-MentorLink</h1>
+          <img src="https://www.mentorlink.co.il/mentorlink-logo.png" alt="MentorLink" width="140" style="display:block;max-width:140px;height:auto;margin:0 auto 24px" /><h1>אישור הורה ב-MentorLink</h1>
           <p>שלום ${escapeHtml(consentRequest.parent_name)},</p>
           <p>התקבלה בקשה לאשר את השתתפות ${mentorName} כחונך/ת בפלטפורמה.</p>
           <p><a href="${escapeHtml(verifyUrl)}" style="display:inline-block;padding:12px 20px;background:#2563eb;color:white;border-radius:10px;text-decoration:none">לבדיקת הבקשה ולאישור או סירוב</a></p>

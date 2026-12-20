@@ -1,0 +1,5 @@
+"use client";
+import { SupportMessage } from "@/lib/support-core";
+export default function SupportConversation({messages,admin=false,onRetry}:{messages:SupportMessage[];admin?:boolean;onRetry?:(id:string)=>void}){
+  return <div className="space-y-3">{messages.map(m=><article key={m.id} className={`rounded-2xl p-4 ${m.sender==="admin"?"bg-blue-50 border border-blue-100":"bg-slate-50 border border-slate-200"}`}><div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600"><b>{m.sender==="admin"?"מנהל MentorLink":"הפונה"}</b><span>{new Date(m.created_at).toLocaleString("he-IL",{timeZone:"Asia/Jerusalem"})}</span></div><p className="mt-2 whitespace-pre-wrap break-words">{m.body}</p>{admin&&m.delivery!=="internal"&&<div className="mt-2 text-xs font-bold">{m.delivery==="sent"?"התקבל אצל ספק המייל":m.delivery==="failed"?"שליחת המייל נכשלה":"טרם נשלח"} {m.delivery!=="sent"&&<button className="underline text-blue-700" onClick={()=>onRetry?.(m.id)}>נסה לשלוח שוב</button>}</div>}</article>)}</div>;
+}
