@@ -4,6 +4,8 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import PasswordInput from "@/app/_components/PasswordInput";
 import RegistrationSupport from "@/app/_components/RegistrationSupport";
+import SignupVerificationHelp from "@/app/_components/SignupVerificationHelp";
+import { isPrivateSignupError } from "@/lib/signup-email-copy";
 import RegistrationIntro from "@/app/_components/RegistrationIntro";
 import { supabase } from "@/lib/supabase";
 
@@ -15,49 +17,36 @@ export default function ParentRegisterPage() {
   const [password, setPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [verification, setVerification] = useState<{ email: string; redirectTo: string } | null>(null);
   const [error, setError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setLoading(true);
-    setMessage("");
+    setVerification(null);
     setError("");
-
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?flow=parent_register&returnTo=${encodeURIComponent(new URLSearchParams(window.location.search).get("returnTo") ?? "")}`,
-        data: {
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
-          phone: phone.trim(),
-          role: "parent",
+    const submittedEmail = email.trim().toLowerCase();
+    const redirectTo = `${window.location.origin}/auth/callback?flow=parent_register&returnTo=${encodeURIComponent(new URLSearchParams(window.location.search).get("returnTo") ?? "")}`;
+    try {
+      const { error: signUpError } = await supabase.auth.signUp({
+        email: submittedEmail, password,
+        options: {
+          emailRedirectTo: redirectTo,
+          data: { first_name: firstName.trim(), last_name: lastName.trim(), phone: phone.trim(), role: "parent" },
         },
-      },
-    });
-
-    if (signUpError) {
-      setError(signUpError.message);
-      setLoading(false);
-      return;
-    }
-
-    if (data.user) {
-      setMessage(
-        "ההרשמה הושלמה. שלחנו אליך הודעת אימות למייל. לאחר האימות ניתן להתחבר."
-      );
-
-      setFirstName("");
-      setLastName("");
-      setEmail("");
-      setPhone("");
+      });
+      if (signUpError && !isPrivateSignupError(signUpError.code)) {
+        setError("לא ניתן להשלים את ההרשמה כרגע. בדקו את הפרטים ונסו שוב.");
+        return;
+      }
+      setVerification({ email: submittedEmail, redirectTo });
       setPassword("");
+    } catch {
+      setError("לא ניתן להשלים את ההרשמה כרגע. נסו שוב.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   return (
@@ -178,11 +167,7 @@ export default function ParentRegisterPage() {
               </div>
             )}
 
-            {message && (
-              <div className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700">
-                {message}
-              </div>
-            )}
+            {verification && <SignupVerificationHelp key={verification.email} {...verification} />}
 
             <button
               type="submit"

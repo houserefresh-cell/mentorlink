@@ -44,7 +44,9 @@ export type AdminMentorDetail = {
   status: AdminMentorStatus;
   submittedAt: string | null;
   publishedAt: string | null;
+  registration: Record<string, unknown>;
   profile: Record<string, unknown> | null;
+  operations: { windows: Record<string, unknown>[]; meetings: Record<string, unknown>[]; activities: Record<string, unknown>[] } | null;
   subjects: Array<{
     subjectId: number;
     subjectName: string | null;
@@ -265,9 +267,29 @@ export async function getAdminMentorDetail(
     const signed = await admin.storage.from("mentor-profile-photos").createSignedUrl(profile.profile_photo_path, 900);
     if (!signed.error) photoUrl = signed.data.signedUrl;
   }
+  // Operational data is supplementary: a failed query must not hide the existing mentor profile.
+  const [windows, meetings, activities] = await Promise.all([
+    admin.from("mentor_availability_windows").select("weekday,start_time,end_time,meeting_mode,supported_durations,is_active,effective_start_date,effective_end_date").eq("mentor_user_id", userId).order("weekday").limit(100),
+    admin.from("meeting_requests").select("id,subject,status,requested_start_at,meeting_mode").eq("mentor_user_id", userId).order("requested_start_at", { ascending: false }).limit(50),
+    admin.from("mentor_activities").select("id,title,status,price,created_at").eq("mentor_user_id", userId).order("created_at", { ascending: false }).limit(50),
+  ]);
+  const account = authUser.data.user;
+  const metadata = account.user_metadata ?? {};
   return {
     userId,
-    email: authUser.data.user.email ?? null,
+    email: account.email ?? null,
+    registration: {
+      first_name: typeof metadata.first_name === "string" ? metadata.first_name : null,
+      last_name: typeof metadata.last_name === "string" ? metadata.last_name : null,
+      account_owner_type: typeof metadata.account_owner_type === "string" ? metadata.account_owner_type : null,
+      email: account.email ?? null,
+      email_confirmed_at: account.email_confirmed_at ?? null,
+      registered_at: account.created_at,
+      phone: account.phone ?? (typeof metadata.phone === "string" ? metadata.phone : null),
+    },
+    operations: windows.error || meetings.error || activities.error ? null : {
+      windows: windows.data ?? [], meetings: meetings.data ?? [], activities: activities.data ?? [],
+    },
     status: (publication.data?.status ?? "draft") as AdminMentorStatus,
     submittedAt: publication.data?.submitted_at ?? null,
     publishedAt: publication.data?.published_at ?? null,

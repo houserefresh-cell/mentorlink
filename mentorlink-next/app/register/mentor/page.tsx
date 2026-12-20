@@ -8,6 +8,8 @@ import { supabase } from "../../../lib/supabase";
 import MentorOnboardingPage from "../../dashboard/mentor/onboarding/page";
 import { resolveMentorRegistrationView } from "../../../lib/mentor-register-view";
 import RegistrationSupport from "@/app/_components/RegistrationSupport";
+import SignupVerificationHelp from "@/app/_components/SignupVerificationHelp";
+import { isPrivateSignupError } from "@/lib/signup-email-copy";
 import RegistrationIntro from "@/app/_components/RegistrationIntro";
 
 type OwnerType = "mentor" | "parent_guardian";
@@ -20,6 +22,7 @@ export default function MentorRegisterPage() {
   const [password, setPassword] = useState("");
   const [ownerType, setOwnerType] = useState<OwnerType>("mentor");
   const [message, setMessage] = useState("");
+  const [verification, setVerification] = useState<{ email: string; redirectTo: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState<"loading" | "signup" | "onboarding">(
     "loading",
@@ -83,23 +86,27 @@ export default function MentorRegisterPage() {
     event.preventDefault();
     setLoading(true);
     setMessage("");
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim().toLowerCase(),
-      password,
-      options: {
-        data: metadata,
-        emailRedirectTo: `${window.location.origin}/auth/callback?flow=mentor_register&owner_type=${ownerType}`,
-      },
-    });
-    if (error) {
-      console.error("Email registration failed", error);
-      setMessage(`שגיאה: ${error.message}`);
-    } else {
-      setMessage(data.user?.email_confirmed_at
-        ? "החשבון נוצר וכתובת האימייל אומתה בהצלחה."
-        : "החשבון נוצר במצב הרשמה בתהליך. נשלח אליך מייל אימות; יש לפתוח אותו לפני שליחת הפרופיל לבדיקה.");
+    setVerification(null);
+    const submittedEmail = email.trim().toLowerCase();
+    const redirectTo = `${window.location.origin}/auth/callback?flow=mentor_register&owner_type=${ownerType}`;
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: submittedEmail, password,
+        options: { data: metadata, emailRedirectTo: redirectTo },
+      });
+      if (error && !isPrivateSignupError(error.code)) {
+        setMessage("שגיאה: לא ניתן להשלים את ההרשמה כרגע. בדקו את הפרטים ונסו שוב.");
+      } else if (data.session && data.user?.email_confirmed_at) {
+        setMessage("כתובת האימייל אומתה. אפשר להמשיך להרשמה.");
+      } else {
+        setVerification({ email: submittedEmail, redirectTo });
+        setPassword("");
+      }
+    } catch {
+      setMessage("שגיאה: לא ניתן להשלים את ההרשמה כרגע. נסו שוב.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }
 
   if (view === "loading") {
@@ -155,6 +162,7 @@ export default function MentorRegisterPage() {
             <button disabled={loading} className="mt-7 w-full rounded-xl bg-gradient-to-l from-violet-700 to-fuchsia-600 py-4 text-lg font-bold text-white shadow-lg disabled:bg-slate-400">{loading ? "ממשיך..." : "הרשמה עם מייל"}</button>
           </form>
 
+          {verification && <SignupVerificationHelp key={verification.email} {...verification} />}
           {message && <p className={`mt-5 rounded-xl p-4 text-center ${message.startsWith("שגיאה") ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"}`}>{message}</p>}
         </div>
         <div id="registration-help"><RegistrationSupport /></div>

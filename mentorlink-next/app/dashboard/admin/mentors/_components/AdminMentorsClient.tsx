@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import PasswordInput from "@/app/_components/PasswordInput";
+import { getAgeFromBirthDate } from "@/lib/mentor-age";
 import { supabase } from "@/lib/supabase";
 
 type Status = "draft" | "pending_review" | "approved" | "published" | "paused" | "rejected";
@@ -12,6 +13,7 @@ type Summary = {
   firstName: string | null;
   lastName: string | null;
   city: string | null;
+  birthDate: string | null;
   submittedAt: string | null;
   isMinor: boolean | null;
   status: Status;
@@ -30,6 +32,8 @@ type Detail = {
   status: Status;
   submittedAt: string | null;
   publishedAt: string | null;
+  registration: Record<string, unknown>;
+  operations: { windows: Record<string, unknown>[]; meetings: Record<string, unknown>[]; activities: Record<string, unknown>[] } | null;
   profile: Record<string, unknown> | null;
   subjects: Array<{
     subjectId: number;
@@ -50,6 +54,7 @@ type Detail = {
 };
 
 const LABELS: Record<string, string> = {
+  email: "אימייל", email_confirmed_at: "מועד אימות האימייל", registered_at: "מועד הרשמה", account_owner_type: "בעלות על החשבון", weekday: "יום בשבוע", start_time: "משעה", end_time: "עד שעה", meeting_mode: "סוג מפגש", supported_durations: "משך מפגש בדקות", is_active: "פעיל", effective_start_date: "מתאריך", effective_end_date: "עד תאריך", requested_start_at: "מועד מבוקש", subject: "מקצוע", title: "שם הפעילות", price: "מחיר",
   first_name: "שם פרטי", last_name: "שם משפחה", birth_date: "תאריך לידה",
   grade: "כיתה", school: "בית ספר", city: "עיר מגורים", phone: "מספר טלפון",
   languages: "שפות", bio: "אודות החונך", weekly_schedule: "זמינות שבועית",
@@ -180,7 +185,7 @@ function RegistrationCard({ mentor }: { mentor: Registration }) {
   const canOpen = true;
   const content = <>
     <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-xl font-black">{[mentor.firstName, mentor.lastName].filter(Boolean).join(" ") || "שם טרם הוזן"}</h3><p className="mt-1 text-slate-600">{mentor.email ?? "אין דוא״ל"} · {mentor.phone ?? "אין טלפון"}</p></div><div className="flex flex-wrap gap-2"><span className={`rounded-full px-3 py-1 text-sm font-bold ${mentor.stage === "active" ? "bg-emerald-100 text-emerald-800" : mentor.stage === "blocked_age" || mentor.stage === "inactive" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>{mentor.stageLabel}</span>{mentor.accountControlStatus !== "active" ? <span className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">{mentor.accountControlStatus === "blocked" ? "חסום" : "מושבת זמנית"}</span> : null}</div></div>
-    <div className="mt-4 grid gap-2 text-sm sm:grid-cols-3"><p><b>נוצר:</b> {formatDate(mentor.createdAt)}</p><p><b>מייל:</b> {mentor.emailConfirmed ? "אומת" : "טרם אומת"}</p><p><b>אישור הורה:</b> {mentor.parentConsentStatus ?? "טרם נפתח"}</p><p><b>שלב אחרון:</b> {mentor.lastCompletedStep}</p><p><b>בית ספר:</b> {mentor.school ?? "טרם הוזן"}</p><p><b>עיר:</b> {mentor.city ?? "טרם הוזנה"}</p></div>
+    <div className="mt-4 grid gap-2 text-sm sm:grid-cols-3"><p><b>נוצר:</b> {formatDate(mentor.createdAt)}</p><p><b>מייל:</b> {mentor.emailConfirmed ? "אומת" : "טרם אומת"}</p><p><b>אישור הורה:</b> {mentor.parentConsentStatus ?? "טרם נפתח"}</p><p><b>שלב אחרון:</b> {mentor.lastCompletedStep}</p><p><b>תאריך לידה:</b> {mentor.birthDate ? formatBirthDate(mentor.birthDate) : "טרם הוזן"}</p><p><b>גיל מחושב:</b> {mentor.birthDate ? getAgeFromBirthDate(mentor.birthDate) ?? "לא ידוע" : "לא ידוע"}</p><p><b>בית ספר:</b> {mentor.school ?? "טרם הוזן"}</p><p><b>עיר:</b> {mentor.city ?? "טרם הוזנה"}</p></div>
   </>;
   return canOpen ? <Link href={`/dashboard/admin/mentors/${mentor.userId}`} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-400">{content}</Link> : <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">{content}<p className="mt-4 text-xs text-slate-500">החשבון גלוי למנהל כבר עכשיו; בדיקת החונך תיפתח לאחר השלמת ההרשמה ושליחה לבדיקה.</p></article>;
 }
@@ -314,6 +319,7 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
         <div dir="rtl" className="space-y-4">
           <div className="rounded-xl bg-slate-50 p-4"><p><b>דוא״ל:</b> {mentor.email ?? "לא זמין"}</p><p className="mt-1"><b>מצב החשבון:</b> {accountControl?.status === "blocked" ? "חסום" : accountControl?.status === "suspended" ? "מושבת זמנית" : "פעיל"}</p>{accountControl?.reason ? <p className="mt-1"><b>סיבה:</b> {accountControl.reason}</p> : null}{accountControl?.suspendedUntil ? <p className="mt-1"><b>עד:</b> {formatDate(accountControl.suspendedUntil)}</p> : null}</div>
           {!accountAction ? <div className="flex flex-wrap gap-3">
+            <Link href={`/dashboard/admin/support?userId=${mentor.userId}`} className="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">שליחת הודעה לחונך</Link>
             <button type="button" disabled={busy || !mentor.email} onClick={() => void sendPasswordReset()} className="rounded-xl border-2 border-blue-500 bg-blue-50 px-5 py-3 font-bold text-blue-800 disabled:opacity-50">שליחת קישור לאיפוס סיסמה</button>
             {accountControl?.status !== "suspended" ? <button onClick={() => setAccountAction("suspend")} className="rounded-xl bg-amber-500 px-5 py-3 font-bold text-white">השבתה זמנית</button> : null}
             {accountControl?.status !== "blocked" ? <button onClick={() => setAccountAction("block")} className="rounded-xl bg-red-600 px-5 py-3 font-bold text-white">חסימת חונך</button> : null}
@@ -372,13 +378,25 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
           </div>
         </article>)}</div>
       </ReviewSection> : null}
-      <ReviewSection title="Personal profile"><RecordFields value={mentor.profile} /></ReviewSection>
-      <ReviewSection title="Mentoring subjects">{mentor.subjects.length ? <div className="grid gap-3">{mentor.subjects.map((subject) => <div key={subject.subjectId} className="rounded-xl bg-slate-50 p-4"><p className="font-bold">{subject.customSubject || subject.subjectName || "Unnamed subject"}</p><p className="mt-1 text-sm text-slate-600">Age groups: {subject.ageGroups.join(", ") || "Not saved"}</p></div>)}</div> : <EmptyValue />}</ReviewSection>
-      <ReviewSection title="Availability"><RecordFields value={mentor.availability} /></ReviewSection>
-      <ReviewSection title="Locations and schools"><RecordFields value={mentor.locations} /></ReviewSection>
-      <ReviewSection title="Experience and mentoring approach"><RecordFields value={mentor.experience} /></ReviewSection>
-      <ReviewSection title="Matching preferences"><RecordFields value={mentor.preferences} /></ReviewSection>
-      <ReviewSection title="Profile photo">{mentor.photoUrl ? <Image src={mentor.photoUrl} alt="Saved mentor profile" width={192} height={192} unoptimized className="h-48 w-48 rounded-2xl object-cover" /> : <EmptyValue />}</ReviewSection>
+      <ReviewSection title="פרטי הרשמה ופרופיל">
+        <div dir="rtl" className="mb-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl bg-blue-50 p-4"><b>תאריך הלידה שמולא</b><p>{typeof mentor.profile?.birth_date === "string" ? formatBirthDate(mentor.profile.birth_date) : "טרם הוזן"}</p></div>
+          <div className="rounded-xl bg-blue-50 p-4"><b>גיל מחושב לפי התאריך שהוזן</b><p>{typeof mentor.profile?.birth_date === "string" ? getAgeFromBirthDate(mentor.profile.birth_date) ?? "לא ידוע" : "לא ידוע"}</p><p className="text-xs text-slate-600">לא מהווה אימות גיל עצמאי.</p></div>
+        </div>
+        <RecordFields value={mentor.registration} />
+        <div className="mt-4"><RecordFields value={mentor.profile} /></div>
+      </ReviewSection>
+      <ReviewSection title="מקצועות ותחומי חונכות">{mentor.subjects.length ? <div className="grid gap-3">{mentor.subjects.map((subject) => <div key={subject.subjectId} className="rounded-xl bg-slate-50 p-4"><p className="font-bold">{subject.customSubject || subject.subjectName || "Unnamed subject"}</p><p className="mt-1 text-sm text-slate-600">Age groups: {subject.ageGroups.join(", ") || "Not saved"}</p></div>)}</div> : <EmptyValue />}</ReviewSection>
+      <ReviewSection title="העדפות זמינות"><RecordFields value={mentor.availability} /></ReviewSection>
+      <ReviewSection title="אזורי פעילות ובתי ספר"><RecordFields value={mentor.locations} /></ReviewSection>
+      <ReviewSection title="ניסיון וגישה לחונכות"><RecordFields value={mentor.experience} /></ReviewSection>
+      <ReviewSection title="העדפות התאמה"><RecordFields value={mentor.preferences} /></ReviewSection>
+      <ReviewSection title="תמונת פרופיל">{mentor.photoUrl ? <Image src={mentor.photoUrl} alt="Saved mentor profile" width={192} height={192} unoptimized className="h-48 w-48 rounded-2xl object-cover" /> : <EmptyValue />}</ReviewSection>
+      <ReviewSection title="זמינויות, פגישות ופעילויות">
+        {mentor.operations ? <div dir="rtl" className="space-y-3">
+          {([["זמינויות (עד 100)", mentor.operations.windows], ["פגישות אחרונות (עד 50)", mentor.operations.meetings], ["פעילויות אחרונות (עד 50)", mentor.operations.activities]] as const).map(([title, rows]) => <details key={title} className="rounded-xl border p-3"><summary className="cursor-pointer font-bold">{title} · {rows.length}</summary><div className="mt-3 space-y-3">{rows.length ? rows.map((row, index) => <div key={index} className="rounded-xl border p-2"><RecordFields value={row} /></div>) : <EmptyValue />}</div></details>)}
+        </div> : <p>מידע תפעולי אינו זמין כרגע. יתר פרטי החונך מוצגים כרגיל.</p>}
+      </ReviewSection>
       <ReviewSection title="אישור הורה">
         {mentor.isMinor === true ? (
           <div dir="rtl" className="space-y-4">
@@ -394,7 +412,8 @@ async function reviewField(changeId: string, action: "approve" | "reject") {
               <div className="rounded-xl bg-slate-50 p-4"><p className="text-sm font-bold text-slate-500">אימייל ההורה</p><p dir="ltr" className="mt-1 break-all text-right font-bold">{String(mentor.parentConsent?.parent_email ?? "לא הוזן")}</p></div>
             </div>
           </div>
-        ) : <p dir="rtl" className="font-bold">חונך בגיר — לא נדרש אישור הורה.</p>}
+        ) : <p dir="rtl" className="font-bold">{mentor.isMinor === false ? "חונך בגיר לפי התאריך שהוזן — לא נדרש אישור הורה." : "לא הוזן תאריך לידה; לא ניתן לקבוע גיל."}</p>}
+        {mentor.parentConsent && <div className="mt-4"><RecordFields value={mentor.parentConsent} /></div>}
       </ReviewSection>
     </div>
   );
@@ -436,11 +455,14 @@ function RecordFields({ value }: { value: Record<string, unknown> | null }) {
   return <dl className="grid gap-4 sm:grid-cols-2">{fields.map(([key, fieldValue]) => <div key={key} className="rounded-xl bg-slate-50 p-4"><dt className="text-sm font-bold text-slate-500">{LABELS[key] ?? key.replaceAll("_", " ")}</dt><dd className="mt-1 break-words text-slate-900">{formatValue(fieldValue)}</dd></div>)}</dl>;
 }
 function formatValue(value: unknown) {
-  if (value === null || value === undefined || value === "") return "Not saved";
-  if (typeof value === "boolean") return value ? "Yes" : "No";
-  if (Array.isArray(value)) return value.length ? value.join(", ") : "Not saved";
+  if (value === null || value === undefined || value === "") return "לא הוזן";
+  if (typeof value === "boolean") return value ? "כן" : "לא";
+  if (Array.isArray(value)) return value.length ? value.join(", ") : "לא הוזן";
   if (typeof value === "object") return JSON.stringify(value, null, 2);
   return String(value);
+}
+function formatBirthDate(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split("-").reverse().join("/") : value;
 }
 function formatDate(value: string | null) {
   if (!value) return "date unavailable";
@@ -448,5 +470,5 @@ function formatDate(value: string | null) {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" });
 }
 function Loading() { return <p className="rounded-2xl bg-white p-8 text-slate-600">Loading…</p>; }
-function EmptyValue() { return <p className="text-slate-500">No saved information.</p>; }
+function EmptyValue() { return <p className="text-slate-500">לא נשמר מידע.</p>; }
 function ErrorPanel({ message }: { message: string }) { return <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-800"><p className="font-bold">לא ניתן לטעון את רשימת החונכים</p><p className="mt-1">{message}</p><button type="button" onClick={() => window.location.reload()} className="mt-4 rounded-xl border border-red-300 bg-white px-4 py-2 font-bold">ניסיון נוסף</button></div>; }
