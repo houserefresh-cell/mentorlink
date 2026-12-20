@@ -2,7 +2,7 @@
 
 ## Activation order
 1. Confirm the remote project is **MentorLink**, not TEAM8, and confirm migration history.
-2. Apply `20261220014543_support_inbox.sql` to that project only. Verify that anon/authenticated cannot access the tables or RPCs. Verify service-role operation and run database advisors.
+2. Apply `20261220021928_support_inbox.sql` to that project only. Verify that anon/authenticated cannot access the tables or RPCs. Verify service-role operation and run database advisors.
 3. Ensure the existing production Resend credentials and sender are configured for the MentorLink domain. No change to Supabase email confirmation or existing parental consent logic.
 4. Deploy the branch and verify public contact submission, admin inbox and guest reply, registered user thread visibility and unread badge, administrator-initiated message from mentor/parent card, and cross-user denial. Check guest email provider logs and actual inbox reception. Do not use real children’s data for tests.
 5. Verify the existing mentor directory, activities, and availability independently after deployment.

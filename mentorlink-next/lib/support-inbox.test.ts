@@ -16,7 +16,7 @@ test("account enumeration sensitive signup failures share generic copy",()=>{
  assert.doesNotMatch(SIGNUP_EMAIL_MESSAGE,/החשבון נוצר|נשלח אליך/);
 });
 test("support database objects are protected from public clients",()=>{
- const sql=read("../supabase/migrations/20261220014543_support_inbox.sql");
+ const sql=read("../supabase/migrations/20261220021928_support_inbox.sql");
  for(const table of ["support_threads","support_messages","support_rate_limits"])assert.match(sql,new RegExp(`alter table public.${table} enable row level security`));
  assert.match(sql,/revoke all on public.support_threads, public.support_messages, public.support_rate_limits from public, anon, authenticated/);
  assert.match(sql,/t.user_id is distinct from p_user/);
