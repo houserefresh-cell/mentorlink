@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WorkspaceIcon from "../../_components/WorkspaceIcon";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -38,8 +39,8 @@ export default function ParentUpcomingWeek() {
 
   const activities = useMemo(() => items.filter((item) => item.kind === "activity"), [items]);
   const meetings = useMemo(() => items.filter((item) => item.kind === "meeting"), [items]);
-  return <section aria-labelledby="parent-upcoming-week" className="mt-6 rounded-3xl border border-teal-200 bg-white p-5 shadow-sm sm:p-7">
-    <div><p className="font-black text-teal-700">במבט אחד</p><h2 id="parent-upcoming-week" className="mt-1 text-2xl font-black">השבוע הקרוב</h2></div>
+  return <section aria-labelledby="parent-upcoming-week" className="role-week-panel mt-6 rounded-2xl border border-teal-200 bg-white p-5 shadow-sm sm:p-7">
+    <h2 id="parent-upcoming-week" className="role-section-title"><span className="role-section-icon"><WorkspaceIcon name="calendar"/></span>השבוע הקרוב</h2>
     {loading ? <p className="mt-5 text-slate-600">טוען את השבוע הקרוב...</p> : <div className="mt-5 grid gap-5 lg:grid-cols-2">
       <UpcomingColumn title="פעילויות קרובות" href="/dashboard/parent/activities" empty="אין פעילויות בשבוע הקרוב." items={activities} />
       <UpcomingColumn title="פגישות קרובות" href="/dashboard/parent/requests" empty="אין פגישות בשבוע הקרוב." items={meetings} />
@@ -48,7 +49,7 @@ export default function ParentUpcomingWeek() {
 }
 
 function UpcomingColumn({ title, href, empty, items }: { title: string; href: string; empty: string; items: WeekItem[] }) {
-  return <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+  return <section className="role-week-column rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
     <div className="flex items-center justify-between gap-3"><h3 className="text-xl font-black">{title}</h3><Link href={href} className="text-sm font-black text-blue-700 underline">לכל הפרטים</Link></div>
     {items.length ? <div className="mt-3 grid gap-3">{items.map((item) => <UpcomingCard key={item.id} item={item} href={href} />)}</div> : <p className="mt-3 rounded-xl bg-white p-4 text-sm font-bold text-slate-600">{empty}</p>}
   </section>;

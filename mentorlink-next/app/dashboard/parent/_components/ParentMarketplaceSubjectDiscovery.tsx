@@ -77,7 +77,7 @@ export default function ParentMarketplaceSubjectDiscovery() {
               const style = CATEGORY_STYLE[category] ?? { icon: "✨", tone: "from-slate-50 to-blue-50 border-slate-200" };
               const mentorCount = items.reduce((sum, item) => sum + item.meetingMentorCount, 0);
               const activityCount = items.reduce((sum, item) => sum + item.activityCount, 0);
-              return <article key={category} className={`rounded-3xl border bg-gradient-to-br p-5 shadow-sm ${style.tone}`}>
+              return <article key={category} className={`role-market-category rounded-2xl border bg-gradient-to-br p-5 shadow-sm ${style.tone}`}>
                 <Link href={hrefFor(items.map((item) => item.name))} className="group flex items-center gap-3">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-2xl shadow-sm" aria-hidden>{style.icon}</span>
                   <div>

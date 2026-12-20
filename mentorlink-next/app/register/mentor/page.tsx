@@ -125,17 +125,16 @@ export default function MentorRegisterPage() {
   }
 
   return (
-    <main dir="rtl" className="registration-surface min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+    <main dir="rtl" data-registration-role="mentor" className="registration-surface registration-form-page min-h-screen px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="grid items-start gap-7 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="registration-form-grid grid items-start gap-7 lg:grid-cols-[0.9fr_1.1fr]">
         <RegistrationIntro role="mentor" />
         <div>
-        <div className="mb-8 text-center">
-          <p className="mb-3 font-bold text-blue-600">שלב 1</p>
+        <div className="registration-form-heading mb-5">
           <h1 className="mb-3 text-4xl font-extrabold text-slate-900">הצטרפות כחונכים</h1>
           <p className="text-lg text-slate-600">חשבון אחד מנהל פרופיל חונך אחד.</p>
         </div>
-        <div className="rounded-[2rem] border border-violet-200 bg-white p-5 shadow-xl sm:p-8 md:p-10">
+        <div className="registration-form-card rounded-[2rem] border border-violet-200 bg-white p-5 shadow-xl sm:p-8 md:p-10">
           <div className="grid gap-5 md:grid-cols-2">
             <label className="text-base font-extrabold text-slate-950">שם פרטי<input required value={firstName} onChange={(e) => setFirstName(e.target.value)} className="mt-2 w-full rounded-xl border-2 border-slate-500 bg-white px-4 py-3 font-semibold text-slate-950 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" /></label>
             <label className="text-base font-extrabold text-slate-950">שם משפחה<input required value={lastName} onChange={(e) => setLastName(e.target.value)} className="mt-2 w-full rounded-xl border-2 border-slate-500 bg-white px-4 py-3 font-semibold text-slate-950 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" /></label>
@@ -159,7 +158,7 @@ export default function MentorRegisterPage() {
           <form onSubmit={registerWithEmail} className="mt-6">
             <label className="text-base font-extrabold text-slate-950">אימייל<input type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border-2 border-slate-500 bg-white px-4 py-3 text-left font-semibold text-slate-950 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" /></label>
             <label className="mt-5 block text-base font-extrabold text-slate-950">סיסמה<PasswordInput ariaLabel="סיסמה" value={password} required minLength={6} onChange={(e) => setPassword(e.target.value)} className="mt-2" /></label>
-            <button disabled={loading} className="mt-7 w-full rounded-xl bg-gradient-to-l from-violet-700 to-fuchsia-600 py-4 text-lg font-bold text-white shadow-lg disabled:bg-slate-400">{loading ? "ממשיך..." : "הרשמה עם מייל"}</button>
+            <button disabled={loading} className="registration-submit mt-7 w-full rounded-xl bg-gradient-to-l from-violet-700 to-fuchsia-600 py-4 text-lg font-bold text-white shadow-lg disabled:bg-slate-400">{loading ? "ממשיך..." : "הרשמה עם מייל"}</button>
           </form>
 
           {verification && <SignupVerificationHelp key={verification.email} {...verification} />}
